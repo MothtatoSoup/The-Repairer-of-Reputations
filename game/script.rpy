@@ -14,12 +14,9 @@ define manuInt = 0
 #imgbutts for beginning scene
 screen theDoor:
     imagebutton:
-        xanchor 0.5
-        yanchor 0.5
-        xpos 0.5
-        ypos 0.28
-        idle "playph_idle.png"
-        hover "playph_hover.png"
+        align (0.5, 0.5)
+        idle "door_idle.png"
+        hover "door_hover.png"
         action Return("openTheDoor")
 # imgbuttons for apartment
 
@@ -54,16 +51,12 @@ screen apart_ints: # to show multiple screens
 
 label start:
     window hide
-    scene bg dream
+    scene bg dreamvoid
     call screen theDoor
 
-    #jump hilardapartStart #debug stuff
 
-    # Show a background. This uses a placeholder by default, but you can
-    # add a file (named either "bg room.png" or "bg room.jpg") to the
-    # images directory to show it.
 label openTheDoor:
-    scene bg doorOpen
+    scene bg dreamvoid
     pause 1.0
     window show
     "Along the shore the cloud waves break,\nThe twin suns sink behind the lake"
@@ -83,7 +76,7 @@ label openTheDoor:
 
 
 label hawbstreet:
-    scene bg StreetHawberk with dissolve
+    scene bg streethawberk with dissolve
     pause 0.5
     window show
 
@@ -164,7 +157,7 @@ label letsSearch:
 
 label hilardapartStart:
     $ interacts = 0
-    scene bg apartment with dissolve
+    scene bg hildredapartment with dissolve
     pause 0.5
     window show
 
@@ -174,7 +167,7 @@ label hilardapartStart:
     Rue "Lets look around"
 
 label hilardApartSearch:
-    scene bg apartment
+    scene bg hildredapartment
     while interacts < 2:
         call screen apart_ints
 
